@@ -10,3 +10,5 @@ speechbrain==1.1.2
 faster-whisper==1.2.1
 ctranslate2==4.9.3
 reportlab==5.0.1
+jiwer==4.0.0
+gradio==6.33.0
