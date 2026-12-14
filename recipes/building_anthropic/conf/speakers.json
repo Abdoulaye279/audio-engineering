@@ -1,0 +1,21 @@
+{
+  "anchors": {
+    "0": "Jack Clark",
+    "1": "Jared Kaplan",
+    "3": "Dario Amodei",
+    "6": "Sam McCandlish",
+    "10": "Chris Olah",
+    "33": "Daniela Amodei"
+  },
+  "unlabelled_voice": "Tom Brown",
+  "roles": [
+    ["Dario Amodei", "Chief Executive Officer and Co-founder, Anthropic"],
+    ["Daniela Amodei", "President and Co-founder, Anthropic"],
+    ["Jared Kaplan", "Co-founder, Anthropic"],
+    ["Sam McCandlish", "Chief Technology Officer and Co-founder, Anthropic"],
+    ["Jack Clark", "Head of Policy and Co-founder, Anthropic"],
+    ["Chris Olah", "Interpretability Research Lead and Co-founder, Anthropic"],
+    ["Tom Brown", "Co-founder, Anthropic"]
+  ],
+  "editor": "Abdoulaye KOITA"
+}
