@@ -60,7 +60,7 @@ python demo/app.py
 | Named by voice | 175 |
 | Named in the book | 219 |
 | Short-clip accuracy (confident) | 20/20 |
-| Book | 41 pages, A5 |
+| Book | 41 pages, A5 · [book.pdf](recipes/building_anthropic/book.pdf) |
 
 - WER is measured against the author's subtitles, which are not fully verbatim.
 - Very short interjections stay unnamed.
@@ -78,4 +78,4 @@ Abdoulaye KOITA · [@Abdoulaye279](https://github.com/Abdoulaye279)
 
 ## Rights
 
-Code only. Videos, audio and subtitles belong to their authors.
+Videos, audio and subtitles belong to their authors. The book is shared with permission.
