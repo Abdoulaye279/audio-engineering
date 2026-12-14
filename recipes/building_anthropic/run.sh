@@ -3,9 +3,9 @@
 # Usage: ./run.sh [--stage N] [--stop-stage M] [--url URL]
 #   0 transcript        3 turns + first-pass diarization   6 context check (fusion)
 #   1 audio + timings   4 speaker embeddings               7 book
-#   2 word-level ASR    5 speaker clustering
+#   2 word-level ASR    5 speaker clustering               8 ASR evaluation (WER/CER)
 set -euo pipefail
-stage=0; stop_stage=7; url=https://youtu.be/om2lIWXLLN4
+stage=0; stop_stage=8; url=https://youtu.be/om2lIWXLLN4
 while [ $# -gt 0 ]; do
   case "$1" in
     --stage) stage=$2; shift 2 ;;
@@ -35,3 +35,4 @@ if run 4; then echo "stage 4: speaker embeddings";        python "$src/diarizati
 if run 5; then echo "stage 5: speaker clustering";        python "$src/diarization/cluster.py"; fi
 if run 6; then echo "stage 6: context check";             python "$src/diarization/fusion.py"; fi
 if run 7; then echo "stage 7: book";                      python "$src/render/book.py" "$(cat "$data/transcript.path")" "$exp/book.pdf"; fi
+if run 8; then echo "stage 8: ASR evaluation";            python "$src/asr/evaluate.py" "$data/building.en.json3" words.json metrics.json; fi
