@@ -6,14 +6,15 @@ Turn a YouTube conversation into a book, with the speaker's name on every line.
 
 ```
 src/
-├── asr/words.py              word timestamps (Whisper)
+├── asr/                      word timestamps (Whisper), WER/CER
 ├── diarization/              turns, voice embeddings, clustering, short-turn check
 └── render/                   book and transcript PDFs
 recipes/building_anthropic/
-├── run.sh                    stages 0–7
+├── run.sh                    stages 0–8
 ├── conf/speakers.json        anchors, names, roles
 └── local/predictions.py      video-specific guesses
 skills/learn-from-video/      transcript fetcher + assistant skill
+demo/app.py                   Gradio demo
 ```
 
 ## Quick start
@@ -37,11 +38,23 @@ cd recipes/building_anthropic
 | 5 | Speaker clustering | scikit-learn |
 | 6 | Short-turn check | ECAPA + context |
 | 7 | Book | ReportLab |
+| 8 | ASR evaluation (WER/CER) | jiwer |
+
+## Demo
+
+```
+python demo/app.py
+```
+
+- Upload or record audio, pick a Whisper model (downloaded from the Hugging Face Hub).
+- Get the transcript with word timestamps.
+- Paste a reference to get WER/CER.
 
 ## Results
 
 | Check | Value |
 |---|---|
+| ASR WER / CER (Whisper `base.en`) | 10.3 % / 7.6 % |
 | Turns | 358 |
 | Timed to the word | 247 |
 | Named by voice | 175 |
@@ -49,6 +62,7 @@ cd recipes/building_anthropic
 | Short-clip accuracy (confident) | 20/20 |
 | Book | 41 pages, A5 |
 
+- WER is measured against the author's subtitles, which are not fully verbatim.
 - Very short interjections stay unnamed.
 - New video: copy the recipe, redo `conf/` and `local/`.
 
