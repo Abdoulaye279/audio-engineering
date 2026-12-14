@@ -1,0 +1,12 @@
+# exact versions used to produce the published results (Python 3.13, CPU only)
+yt-dlp==2026.12.6
+numpy==2.5.3
+scikit-learn==1.9.1
+soundfile==0.14.0
+torch==2.15.0
+torchaudio==2.11.1
+Resemblyzer==0.1.4
+speechbrain==1.1.2
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+reportlab==5.0.1

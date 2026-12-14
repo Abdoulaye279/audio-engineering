@@ -1,0 +1,13 @@
+# data and results from the videos (rights belong to their authors): never in the repository
+data/
+exp/
+*.m4a
+*.wav
+*.json3
+*.npy
+*.pdf
+*.txt
+!requirements.txt
+transcripts/
+ecapa/
+__pycache__/
