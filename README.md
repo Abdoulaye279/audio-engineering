@@ -13,7 +13,7 @@ recipes/building_anthropic/
 ├── run.sh                    stages 0–8
 ├── conf/speakers.json        anchors, names, roles
 └── local/predictions.py      video-specific guesses
-skills/learn-from-video/      transcript fetcher + assistant skill
+skills/learn-from-video/      transcript fetcher
 demo/app.py                   Gradio demo
 ```
 
