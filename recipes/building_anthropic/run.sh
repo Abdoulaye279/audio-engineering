@@ -20,7 +20,7 @@ data="$recipe/data"; exp="$recipe/exp"; mkdir -p "$data" "$exp"
 run() { [ "$stage" -le "$1" ] && [ "$1" -le "$stop_stage" ]; }
 
 if run 0; then echo "stage 0: transcript"
-  python "$root/skills/learn-from-video/scripts/transcript.py" read "$url" --dir "$data" | sed -n 's/^FILE //p' | head -1 > "$data/transcript.path"
+  python "$root/tools/transcript.py" read "$url" --dir "$data" | sed -n 's/^FILE //p' | head -1 > "$data/transcript.path"
   [ -s "$data/transcript.path" ] || { echo "no transcript (see NO_TRANSCRIPT above)" >&2; exit 1; }
 fi
 if run 1; then echo "stage 1: audio + timed subtitles"
